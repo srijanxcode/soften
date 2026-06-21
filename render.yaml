@@ -1,0 +1,13 @@
+services:
+  # FastAPI Backend — deployed as a Docker web service
+  - type: web
+    name: socgen-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    # Render auto-injects $PORT; our CMD already handles it
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        # Set this to your Vercel URL after deploying the frontend
+        value: https://socgen-frontend.vercel.app
+    autoDeploy: true
